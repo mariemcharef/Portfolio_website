@@ -1,8 +1,6 @@
 import React, { useState } from "react";
 
 import styles from "./Navbar.module.css";
-import { getImageUrl } from "../../utils";
-
 export const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -12,18 +10,21 @@ export const Navbar = () => {
         Portfolio
       </a>
       <div className={styles.menu}>
-        <img
+        <button
           className={styles.menuBtn}
-          
-          src={
-            menuOpen
-              ? "/assets/nav/closeIcon.png"
-              : "/assets/nav/menuIcon.png"
-          }
-          alt="menu-button"
+          type="button"
+          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={menuOpen}
+          aria-controls="primary-navigation"
           onClick={() => setMenuOpen(!menuOpen)}
-        />
+        >
+          <img
+            src={menuOpen ? "/assets/nav/closeIcon.png" : "/assets/nav/menuIcon.png"}
+            alt=""
+          />
+        </button>
         <ul
+          id="primary-navigation"
           className={`${styles.menuItems} ${menuOpen && styles.menuOpen} `}
           onClick={() => setMenuOpen(false)}
         >

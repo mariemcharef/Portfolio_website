@@ -1,9 +1,31 @@
-:root{
-    --color-text:white;
-    --color-primary: rgb(68, 106, 219) ;
-    --color-secondary: #1e4d90;
-    --color-dark:#1b4179;
-    --color-bg: #0b2447;
+:root {
+    --color-text: #e8eefc;
+    --color-text-soft: #b5c5ea;
+    --color-primary: #5f84ff;
+    --color-primary-strong: #446ae0;
+    --color-surface: #12294f;
+    --color-surface-2: #173767;
+    --color-border: rgba(160, 192, 255, 0.2);
+    --color-bg: #081a35;
+    --color-bg-deep: #050f23;
 
-    --font-robot:"Roboto";
+    --shadow-sm: 0 6px 20px rgba(3, 10, 24, 0.18);
+    --shadow-md: 0 18px 40px rgba(3, 10, 24, 0.3);
+
+    --radius-sm: 0.6rem;
+    --radius-md: 1rem;
+    --radius-lg: 1.4rem;
+
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.5rem;
+    --space-6: 2rem;
+    --space-7: 3rem;
+
+    --font-main: "Outfit", "Segoe UI", "Inter", sans-serif;
+    --font-accent: "Roboto", "Inter", sans-serif;
+    --font-roboto: "Roboto", "Inter", sans-serif;
+    --font-robot: "Roboto", "Inter", sans-serif;
 }

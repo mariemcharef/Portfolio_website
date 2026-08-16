@@ -1,27 +1,21 @@
 import React from 'react'
 import projects from "../../data/projects.json";
 import { ProjectCard } from './ProjectCard';
-import styles from "./ProjectCard.module.css";
+import styles from "./Project.module.css";
 export const Projects = () => {
-  return (<div id= "projects" >
-    
-    <h2 className={styles.p} >
+  return (<section id="projects" className={styles.container}>
+    <h2 className={styles.title}>
         Projects
     </h2> 
-    <section className={styles.divContainer} >
-
-        <div className={styles.card}>{
-           projects.map((p,id)=>{
-           return(
-                 <ProjectCard  key={id} p={p}/>
-                
-           )
-           })
-           
-        }
-        </div>
-    </section>
+    <div className={styles.projects}>
+      <div className={styles.card}>{
+        projects.map((p, id) => {
+          return <ProjectCard key={id} p={p} />
+        })
+      }
+      </div>
     </div>
+    </section>
   )
 }
 

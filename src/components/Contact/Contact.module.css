@@ -2,27 +2,31 @@
 
 .container {
   color: var(--color-text);
-  margin-top: 120px;
-  background-color: var(--color-secondary);
+  margin-top: 0;
+  background: linear-gradient(165deg, rgba(18, 44, 84, 0.9), rgba(9, 25, 52, 0.82));
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
   display: flex;
   flex-direction: row;
-  justify-content: space-evenly;
-  width: 100vw;
-  padding: 58px 10%;
-  gap: 10px;
+  justify-content: space-between;
+  width: 100%;
+  padding: clamp(1.2rem, 4vw, 2rem);
+  gap: 1.2rem;
 }
 
 .text h2 {
-  font-size: clamp(24px, 8vw, 80px);
+  font-size: clamp(1.7rem, 5vw, 2.8rem);
   font-weight: 700;
-  letter-spacing: clamp(1px, 0.5vw, 4px);
+  letter-spacing: 0.04em;
   margin: 0;
 }
 
 .text p {
-  font-size: clamp(14px, 4vw, 40px);
+  font-size: clamp(0.92rem, 2.1vw, 1.08rem);
   font-weight: 400;
-  letter-spacing: clamp(0.5px, 0.25vw, 2px);
+  letter-spacing: 0.01em;
+  color: var(--color-text-soft);
   margin: 0.5rem 0;
 }
 
@@ -31,7 +35,7 @@
   flex-direction: column;
   align-items: flex-start;
   list-style: none;
-  gap: 26px;
+  gap: 0.75rem;
   padding: 0;
   margin: 0;
 }
@@ -39,52 +43,55 @@
 .link {
   display: flex;
   align-items: center;
-  gap: 25px;
+  gap: 0.65rem;
+  padding: 0.55rem 0.65rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: rgba(95, 132, 255, 0.08);
 }
 
 .link a {
   color: var(--color-text);
   text-decoration: none;
-  font-size: clamp(14px, 3vw, 30px);
-  font-weight: 400;
-  letter-spacing: clamp(0.5px, 0.2vw, 1.5px);
-  transition: color 0.3s ease;
-}
-.mail{
-  color: var(--color-text);
-  text-decoration: none;
-  font-size: clamp(14px, 3vw, 30px);
-  font-weight: 400;
-  letter-spacing: clamp(0.5px, 0.2vw, 1.5px);
+  font-size: clamp(0.84rem, 1.8vw, 1rem);
+  font-weight: 500;
+  letter-spacing: 0.01em;
   transition: color 0.3s ease;
 }
 
-.link a:hover {
-  opacity: 0.8;
+.mail {
+  color: var(--color-text);
+  text-decoration: none;
+  font-size: clamp(0.84rem, 1.8vw, 1rem);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  transition: color 0.3s ease;
+}
+
+.link:hover {
+  border-color: rgba(171, 198, 255, 0.35);
+  background: rgba(95, 132, 255, 0.16);
 }
 
 .code {
-  width: clamp(30px, 6vw, 55px);
-  height: clamp(30px, 6vw, 55px);
+  width: clamp(24px, 4vw, 32px);
+  height: clamp(24px, 4vw, 32px);
   flex-shrink: 0;
 }
 
 .p {
-  color: #fff;
+  color: var(--color-text-soft);
   text-align: center;
-  font-size: clamp(12px, 2vw, 16px);
-  margin: 1rem 0 0 0;
+  font-size: clamp(0.74rem, 1.6vw, 0.9rem);
+  margin: 0.75rem 0 0;
 }
 
 /* Tablet breakpoint */
 @media screen and (max-width: 830px) {
   .container {
     flex-direction: column;
-    gap: 40px;
-    padding: 40px 8%;
-    margin-top: 80px;
-    margin-left: 10%;
-    margin-right: 10%;
+    gap: 1rem;
+    padding: 1rem;
   }
 
   .text {
@@ -95,90 +102,85 @@
   }
 
   .links {
-    align-items: center;
-    gap: 20px;
+    width: 100%;
+    align-items: stretch;
+    gap: 0.6rem;
   }
 
   .text h2 {
-    font-size: 36px;
+    font-size: 2rem;
   }
 
   .text p {
-    font-size: 20px;
+    font-size: 1rem;
   }
 }
 
 /* Small tablet/large mobile breakpoint */
 @media screen and (max-width: 600px) {
   .container {
-    padding: 25px 5%;
-    margin-top: 70px;
-    margin-left: 10%;
-    margin-right: 10%;
-    gap: 30px;
+    padding: 0.9rem;
+    gap: 0.9rem;
   }
 
   .text h2 {
-    font-size: 24px;
-    letter-spacing: 1px;
+    font-size: 1.65rem;
+    letter-spacing: 0.04em;
   }
 
   .text p {
-    font-size: 14px;
-    letter-spacing: 0.5px;
+    font-size: 0.9rem;
+    letter-spacing: 0.01em;
   }
 
-  .link a {
-    font-size: 14px;
-    letter-spacing: 0.5px;
+  .link a,
+  .mail {
+    font-size: 0.86rem;
   }
 
   .links {
-    gap: 18px;
+    gap: 0.55rem;
   }
 
   .code {
-    width: 30px;
-    height: 30px;
+    width: 24px;
+    height: 24px;
   }
 }
 
 /* Mobile breakpoint */
 @media screen and (max-width: 480px) {
   .container {
-    padding: 20px 4%;
-    margin-top: 60px;
-    gap: 25px;
-    margin-left: 8%;
-    margin-right: 8%;
+    padding: 0.8rem;
+    gap: 0.8rem;
   }
 
   .text h2 {
-    font-size: 22px;
-    letter-spacing: 1px;
+    font-size: 1.5rem;
+    letter-spacing: 0.03em;
   }
 
   .text p {
-    font-size: 13px;
-    letter-spacing: 0.5px;
+    font-size: 0.85rem;
   }
 
   .link {
-    gap: 10px;
+    gap: 0.5rem;
+    padding: 0.5rem;
   }
 
-  .link a {
-    font-size: 13px;
-    letter-spacing: 0.5px;
+  .link a,
+  .mail {
+    font-size: 0.82rem;
   }
 
   .links {
-    gap: 16px;
+    gap: 0.5rem;
     width: 100%;
   }
 
   .code {
-    width: 28px;
-    height: 28px;
+    width: 22px;
+    height: 22px;
   }
 }

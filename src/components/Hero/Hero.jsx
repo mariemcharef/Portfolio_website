@@ -8,13 +8,18 @@ export const Hero = () => {
       <div className={styles.content}>
         <h1 className={styles.title}>Hi, I'm Mariem</h1>
         <h2 className={styles.description}>
-          Software Engineering Student | Full Stack Developer
+          Software Engineer| Software Developer
         </h2>
-        <p>
+        <p className={styles.summary}>
           Building scalable web apps and fostering competitive programming skills
         </p>
-        <a href="/assets/resume.pdf" target="_blank">
-          <button className={styles.resumeBtn}>Resume</button>
+        <a
+          className={styles.resumeBtn}
+          href="/assets/resume.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Resume
         </a>
       </div>
 

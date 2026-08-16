@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import styles from "./ProjectCard.module.css";
 
-export const ProjectCard = ({ p: { title, images, description, skills, source, link } }) => {
+export const ProjectCard = ({ p: { title, images, description, skills, source, links } }) => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [isZoomed, setIsZoomed] = useState(false);
 
@@ -15,40 +15,51 @@ export const ProjectCard = ({ p: { title, images, description, skills, source, l
 
   return (
     <div className={styles.container}>
-      {/* Image */}
-      <img
-        src={images[currentImageIndex]}
-        alt={`${title} - Image ${currentImageIndex + 1}`}
-        className={styles.image}
-        onClick={() => setIsZoomed(true)} 
-      />
+      <div className={styles.imageWrapper}>
+        <img
+          src={images[currentImageIndex]}
+          alt={`${title} - Image ${currentImageIndex + 1}`}
+          className={styles.image}
+          onClick={() => setIsZoomed(true)}
+        />
 
-      {/* Navigation Buttons */}
+        {images.length > 1 && (
+          <>
+            <button
+              type="button"
+              onClick={prevImage}
+              className={styles.navButton}
+              aria-label="Previous project image"
+            >
+              &#8249;
+            </button>
+            <button
+              type="button"
+              onClick={nextImage}
+              className={styles.navButton}
+              style={{ right: "10px" }}
+              aria-label="Next project image"
+            >
+              &#8250;
+            </button>
+          </>
+        )}
+      </div>
+
       {images.length > 1 && (
-        <>
-          <button onClick={prevImage} className={styles.navButton}>
-            &#8249;
-          </button>
-          <button
-            onClick={nextImage}
-            className={styles.navButton}
-            style={{ right: "10px" }}
-          >
-            &#8250;
-          </button>
-          <div className={styles.dots}>
-            {images.map((_, idx) => (
-              <button
-                key={idx}
-                onClick={() => setCurrentImageIndex(idx)}
-                className={`${styles.dot} ${
-                  idx === currentImageIndex ? styles.activeDot : ""
-                }`}
-                aria-label={`Go to image ${idx + 1}`}
-              />
-            ))}
-          </div>
-        </>
+        <div className={styles.dots}>
+          {images.map((_, idx) => (
+            <button
+              key={idx}
+              type="button"
+              onClick={() => setCurrentImageIndex(idx)}
+              className={`${styles.dot} ${
+                idx === currentImageIndex ? styles.activeDot : ""
+              }`}
+              aria-label={`Go to image ${idx + 1}`}
+            />
+          ))}
+        </div>
       )}
 
       {/* Zoomed Modal */}
@@ -56,7 +67,7 @@ export const ProjectCard = ({ p: { title, images, description, skills, source, l
         <div className={styles.modal} onClick={() => setIsZoomed(false)}>
           <img
             src={images[currentImageIndex]}
-            alt="Zoomed view"
+            alt={`${title} enlarged preview`}
             className={styles.zoomedImage}
           />
         </div>
@@ -84,15 +95,17 @@ export const ProjectCard = ({ p: { title, images, description, skills, source, l
             Source
           </a>
         )}
-        {link && (
+        {links && (
+          links.map((link, index) => (
           <a
+            key={`${title}-link-${index}`}
             href={link}
             className={styles.link}
             target="_blank"
             rel="noopener noreferrer"
           >
             Link
-          </a>
+          </a>))
         )}
       </div>
     </div>

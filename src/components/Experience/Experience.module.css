@@ -2,56 +2,61 @@
 
 .container {
   color: var(--color-text);
-  margin-top: 50px;
-  margin-left: 10%;
-  margin-right: 10%;
+  margin-top: 0;
 }
 
 .title {
   color: var(--color-text);
-  font-size: clamp(24px, 5vw, 35px);
+  font-size: clamp(1.5rem, 4.2vw, 2.2rem);
   font-weight: 700;
-  letter-spacing: clamp(1px, 0.25vw, 1.75px);
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  margin-bottom: 1rem;
+  margin-bottom: 1.2rem;
 }
 
 .content {
-  margin-top: 50px;
+  margin-top: 1.4rem;
   display: flex;
   flex-direction: row;
-  justify-content: space-evenly;
-  gap: 2rem;
+  align-items: flex-start;
+  gap: clamp(1.2rem, 3vw, 2rem);
 }
 
 .skills {
-  width: 45%;
+  width: 38%;
   display: flex;
+  align-content: flex-start;
   flex-wrap: wrap;
-  gap: 37px;
+  gap: 1.2rem;
   justify-content: center;
+  padding: 1rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  background: linear-gradient(165deg, rgba(18, 44, 84, 0.85), rgba(10, 27, 55, 0.8));
 }
 
 .skill {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 11px;
+  gap: 0.55rem;
 }
 
 .skillImageContainer {
-  background-color: var(--color-secondary);
+  background: linear-gradient(165deg, rgba(95, 132, 255, 0.3), rgba(22, 54, 102, 0.5));
+  border: 1px solid rgba(181, 204, 255, 0.35);
   border-radius: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
   width: clamp(80px, 12vw, 100px);
   height: clamp(80px, 12vw, 100px);
-  transition: transform 0.3s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .skillImageContainer:hover {
-  transform: scale(1.05);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
 }
 
 .skillImageContainer img {
@@ -59,89 +64,97 @@
 }
 
 .skill p {
-  font-size: clamp(18px, 3vw, 25px);
-  font-family: var(--font-roboto);
-  font-weight: 600;
+  font-size: clamp(0.95rem, 2.2vw, 1.12rem);
+  font-family: var(--font-accent);
+  font-weight: 500;
   text-align: center;
+  color: var(--color-text-soft);
 }
 
 .history {
-  width: 75%;
+  width: 62%;
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: 1rem;
 }
 
 .historyItem {
   display: flex;
   flex-direction: row;
-  align-items: center;
-  gap: 15px;
-  background: #19376d;
-  background: linear-gradient(90deg, #19376d 0%, rgba(25, 55, 109, 0) 100%);
-  border-radius: 10px;
-  padding: 24px;
+  align-items: flex-start;
+  gap: 1rem;
+  background: linear-gradient(165deg, rgba(95, 132, 255, 0.16), rgba(21, 49, 94, 0.55));
+  border: 1px solid rgba(170, 200, 255, 0.16);
+  border-radius: var(--radius-md);
+  padding: 1rem;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .historyItem:hover {
-  transform: translateX(5px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
 }
 
 .historyItem img {
-  width: 300px;
-  height: 200px;
+  width: min(220px, 35vw);
+  height: min(140px, 25vw);
   object-fit: cover;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   flex-shrink: 0;
 }
 
 .historyItemDetails {
-  font-family: var(--font-roboto);
+  font-family: var(--font-accent);
   flex: 1;
   min-width: 0;
 }
 
 .historyItemDetails h3 {
-  font-size: clamp(16px, 2.5vw, 20px);
+  font-size: clamp(0.95rem, 2vw, 1.12rem);
   font-weight: 500;
-  margin: 0 0 0.5rem 0;
+  margin: 0 0 0.4rem;
+  color: var(--color-text);
 }
 
 .historyItemDetails h2 {
-  font-size: clamp(20px, 3vw, 25px);
+  font-size: clamp(1.05rem, 2.5vw, 1.35rem);
   font-weight: 600;
-  margin: 0 0 0.5rem 0;
+  margin: 0 0 0.35rem;
 }
 
 .historyItemDetails p {
-  font-size: clamp(14px, 2vw, 15px);
+  font-size: clamp(0.82rem, 1.9vw, 0.92rem);
   font-weight: 400;
   line-height: 1.5;
-  margin: 0 0 0.5rem 0;
+  margin: 0 0 0.45rem;
+  color: var(--color-text-soft);
 }
 
 .historyItemDetails ul {
-  margin-top: 6px;
-  list-style-position: inside;
-  font-size: clamp(16px, 2.5vw, 20px);
+  margin-top: 0.2rem;
+  list-style-position: outside;
+  font-size: clamp(0.86rem, 1.9vw, 0.98rem);
   list-style-type: disc;
-  margin-left: 13px;
-  padding-left: 0;
+  margin-left: 1.1rem;
+  padding-left: 0.2rem;
+  color: var(--color-text-soft);
 }
 
 .image {
-  width: 90%;
-  height: 250px;
+  width: 100%;
+  height: 220px;
   object-fit: cover;
-  border-radius: 8px;
-  margin-bottom: 26px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 1rem;
 }
 
 .logo {
   width: 85px;
   height: 85px;
+}
+
+.imgex {
+  display: block;
 }
 
 /* Tablet breakpoint */
@@ -154,61 +167,33 @@
 
   .skills {
     width: 100%;
-    flex-direction: row;
-    justify-content: center;
-    gap: 25px;
+    gap: 1rem;
   }
 
   .history {
     width: 100%;
-    gap: 20px;
+    gap: 0.8rem;
   }
 
   .historyItem {
-    padding: 20px;
-    gap: 12px;
+    padding: 0.95rem;
+    gap: 0.9rem;
   }
 
   .historyItem img {
-    width: 150px;
-    height: 100px;
-  }
-
-  .historyItemDetails h2 {
-    font-size: 20px;
-  }
-
-  .historyItemDetails h3 {
-    font-size: 16px;
-  }
-
-  .historyItemDetails p {
-    font-size: 14px;
-  }
-
-  .historyItemDetails ul {
-    font-size: 16px;
+    width: 180px;
+    height: 118px;
   }
 }
 
 /* Mobile landscape and small tablets */
 @media screen and (max-width: 768px) {
-  .container {
-    margin-left: 5%;
-    margin-right: 5%;
-    margin-top: 30px;
-  }
-
   .title {
-    font-size: 28px;
+    font-size: 1.7rem;
   }
 
   .content {
-    margin-top: 30px;
-  }
-
-  .skills {
-    gap: 20px;
+    margin-top: 1rem;
   }
 
   .skillImageContainer {
@@ -223,14 +208,13 @@
   .historyItem {
     flex-direction: column;
     align-items: flex-start;
-    padding: 16px;
+    padding: 0.9rem;
   }
 
   .historyItem img {
     width: 100%;
-    max-width: 300px;
-    height: 180px;
-    align-self: center;
+    max-width: none;
+    height: 185px;
   }
 
   .image {
@@ -240,113 +224,75 @@
 
 /* Mobile portrait */
 @media screen and (max-width: 480px) {
-  .container {
-    margin-left: 4%;
-    margin-right: 4%;
-    margin-top: 20px;
-  }
-
   .title {
-    font-size: 24px;
+    font-size: 1.5rem;
     letter-spacing: 1px;
   }
 
   .content {
-    margin-top: 20px;
-    gap: 25px;
+    margin-top: 0.8rem;
+    gap: 1rem;
   }
 
   .skills {
-    gap: 15px;
+    gap: 0.8rem;
+    padding: 0.75rem;
   }
 
   .skillImageContainer {
-    width: 75px;
-    height: 75px;
+    width: 70px;
+    height: 70px;
   }
 
   .skill p {
-    font-size: 16px;
+    font-size: 0.82rem;
   }
 
   .history {
-    gap: 15px;
+    gap: 0.7rem;
   }
 
   .historyItem {
-    padding: 12px;
-    gap: 10px;
+    padding: 0.8rem;
+    gap: 0.65rem;
   }
 
   .historyItem img {
     width: 100%;
-    height: 150px;
-  }
-
-  .historyItemDetails h2 {
-    font-size: 18px;
-  }
-
-  .historyItemDetails h3 {
-    font-size: 14px;
-  }
-
-  .historyItemDetails p {
-    font-size: 13px;
-  }
-
-  .historyItemDetails ul {
-    font-size: 14px;
-    margin-left: 8px;
+    height: 160px;
   }
 
   .image {
     height: 150px;
-    width: 95%;
+    width: 100%;
   }
 
   .logo {
-    width: 70px;
-    height: 70px;
+    width: 56px;
+    height: 56px;
   }
 }
 
 /* Extra small mobile */
 @media screen and (max-width: 360px) {
   .title {
-    font-size: 20px;
+    font-size: 1.3rem;
   }
 
   .skillImageContainer {
-    width: 70px;
-    height: 70px;
+    width: 62px;
+    height: 62px;
   }
 
   .skill p {
-    font-size: 14px;
+    font-size: 0.76rem;
   }
 
   .historyItem {
-    padding: 10px;
+    padding: 0.7rem;
   }
 
   .historyItem img {
-    height: 120px;
-  }
-
-  .historyItemDetails h2 {
-    font-size: 16px;
-  }
-
-  .historyItemDetails h3 {
-    font-size: 13px;
-  }
-
-  .historyItemDetails p {
-    font-size: 12px;
-  }
-
-  .historyItemDetails ul {
-    font-size: 13px;
+    height: 136px;
   }
 }

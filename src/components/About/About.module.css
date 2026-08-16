@@ -1,30 +1,29 @@
 .container {
   position: relative;
-  border-radius: 15px;
-  padding: 10px;
+  border-radius: var(--radius-lg);
+  padding: clamp(1rem, 2.5vw, 1.5rem);
   z-index: 1;
-  margin-top: 76px;
+  margin-top: 0;
   color: white;
-  margin-left: 5%;
-  margin-right: 5%;
+  border: 1px solid var(--color-border);
+  background: linear-gradient(165deg, rgba(15, 37, 74, 0.9), rgba(9, 25, 52, 0.82));
+  box-shadow: var(--shadow-md);
 }
 
 .title {
   text-align: left;
   color: var(--color-text);
-  font-size: clamp(24px, 5vw, 35px);
+  font-size: clamp(1.5rem, 4.2vw, 2.2rem);
   font-weight: 700;
-  margin-bottom: 2rem;
-  letter-spacing: 1.75px;
+  margin-bottom: 1.4rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  margin-left: 20px;
-  transition: margin-left 0.3s ease;
 }
 
 .content {
   display: flex;
   justify-content: center;
-  padding: 0 10px;
+  padding: 0;
 }
 
 .aboutItems {
@@ -42,16 +41,17 @@
   flex-direction: row;
   align-items: flex-start;
   gap: 1rem;
-  background: linear-gradient(180deg, #576cbc 0%, #132a53 100%);
+  background: linear-gradient(170deg, rgba(95, 132, 255, 0.16), rgba(21, 49, 94, 0.6));
+  border: 1px solid rgba(170, 200, 255, 0.18);
   padding: 1.25rem;
   border-radius: 1rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  box-shadow: var(--shadow-sm);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .aboutItem:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
 }
 
 .schoolLogo {
@@ -70,7 +70,7 @@
 
 .date {
   font-weight: 600;
-  color: #709af5;
+  color: #9ec0ff;
   margin-bottom: 0.25rem;
   font-size: clamp(0.875rem, 2vw, 0.99rem);
 }
@@ -93,7 +93,7 @@
 
 .details p {
   margin: 0;
-  color: #8eb6ec;
+  color: var(--color-text-soft);
   font-size: clamp(0.85rem, 2vw, 0.99rem);
   line-height: 1.5;
   word-wrap: break-word;
@@ -101,10 +101,6 @@
 
 /* Tablet and up */
 @media (min-width: 640px) {
-  .title {
-    margin-left: 40px;
-  }
-  
   .aboutItem {
     gap: 1.5rem;
     padding: 1.5rem;
@@ -121,26 +117,15 @@
 
 /* Desktop */
 @media (min-width: 1024px) {
-  .title {
-    margin-left: 80px;
-  }
-  
-  .container {
-    margin-left: 5%;
-    margin-right: 5%;
-  }
 }
 
 /* Small screens - maintain flex row */
 @media (max-width: 639px) {
   .container {
-    margin-left: 3%;
-    margin-right: 3%;
-    margin-top: 60px;
+    padding: 0.9rem;
   }
-  
+
   .title {
-    margin-left: 10px;
     letter-spacing: 1px;
     font-size: 22px;
   }

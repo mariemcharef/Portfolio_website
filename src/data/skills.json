@@ -24,7 +24,10 @@
         "title": "Python",
         "imageSrc": "/assets/skills/python.png"
     },
-    
+    {
+        "title": "Typescript",
+        "imageSrc": "/assets/skills/typescript.png"
+    },
     {
         "title": "Springboot",
         "imageSrc": "/assets/skills/springboot.png"
@@ -34,12 +37,30 @@
         "imageSrc": "/assets/skills/fastapi.png"
     },
     {
+        "title": "Django",
+        "imageSrc": "/assets/skills/django.webp"
+    },
+    {
+        "title": "Redis",
+        "imageSrc": "/assets/skills/redis.png"
+    },
+    {
         "title": "Git",
         "imageSrc": "/assets/skills/git.png"
     },
      {
         "title": "Github",
         "imageSrc": "/assets/skills/github.png"
+    },
+    {
+        "title": "Docker",
+        "imageSrc": "/assets/skills/docker.svg"
+    },{
+        "title": "Livekit",
+        "imageSrc": "/assets/skills/livekit.png"
+    },{
+        "title": "webRTC",
+        "imageSrc": "/assets/skills/webrtc.png"
     }
 
 

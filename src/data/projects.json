@@ -1,5 +1,45 @@
 [
+    {
+    "title": "Heatlthcare Platform (graduation project)",
+    "images": [
+      "/assets/projects/agenda21.jpg",
+      "/assets/projects/analytics.jpeg",
+      "/assets/projects/Appointment.jpeg",
+      "/assets/projects/audio_session.jpeg",
+      "/assets/projects/chat_session.jpeg",
+      "/assets/projects/consulting_room.png",
+      "/assets/projects/consutlation_detail1.jpeg",
+      "/assets/projects/dark_mode.png",
+      "/assets/projects/doctor_view.jpeg",
+      "/assets/projects/feedbacks.jpeg",
+      "/assets/projects/forgot_password.jpeg",
+      "assets/projects/hospital_admin_dashboard (1) (1).png",
+      "/assets/projects/hospital_admin_dashboard (1) (1).png",
+      "/assets/projects/issues_reports.png",
+      "/assets/projects/login_page (1) (1).png",
+      "/assets/projects/mood-tracking.png",
+      "/assets/projects/trend.jpeg",
+      "/assets/projects/video_session.jpeg"
+    ],
+    "description": "A web and mobile platform designed to assist healthcare professionals and patients that offers sessions with IA assistant through chats or real-time video calls, enabling patients to complete medical assessments and receive personalized reports and recommendations. The platform also provides a comprehensive dashboard for healthcare professionals to manage patient data, track progress, and provide personalized care plans and receive notifications for patient follow-ups , appointments, and crises. ",
+    "skills": ["Django", "Python", "React.ts", "TypeScript", "PostgreSQL", "Flutter", "Dart", "Docker", "Github Actions","Git", "Digital Ocean"],
+    "links": ["https://neuromind.scalexi.ai/", "https://play.google.com/store/apps/details?id=ai.scalex.neuromind&hl=fr"]
+  },
   {
+    "title": "Payslip Management System (Contribution)",
+    "images": [
+      "/assets/projects/ficha.png",
+      "/assets/projects/ficha1.png",
+      "/assets/projects/ficha2.png",
+      "/assets/projects/ficha4.png",
+      "/assets/projects/ficha5.png",
+      "/assets/projects/ficha6.png",
+      "/assets/projects/ficha8.png"
+    ],
+    "description": "A system developed to automate the management and generation of employee payslips for Tunisian accounting firms. The project provides full payslip calculation, covering all variables such as CNSS contributions, deductions, state taxes, credits employee advances",
+    "skills": ["FastAPI","pytest", "Angular", "Python", "PostgreSQL"]
+  },
+    {
     "title": "Competitive Programming Contests",
     "images": [
       "/assets/projects/cpcdng1.png",
@@ -27,20 +67,6 @@
     ],
     "description": "A collaborative platform designed for coaches and athletes to efficiently manage training sessions, track performance metrics, and monitor progress. The system includes a mobile app for athletes, personalized nutrition plans, structured training programs, and self-coaching features.",
     "skills": ["FastAPI", "Angular", "Python", "PostgreSQL"],
-    "link": "https://fitapp-139c4.web.app"
-  },
-  {
-    "title": "Payslip Management System (Contribution)",
-    "images": [
-      "/assets/projects/ficha.png",
-      "/assets/projects/ficha1.png",
-      "/assets/projects/ficha2.png",
-      "/assets/projects/ficha4.png",
-      "/assets/projects/ficha5.png",
-      "/assets/projects/ficha6.png",
-      "/assets/projects/ficha8.png"
-    ],
-    "description": "A system developed to automate the management and generation of employee payslips for Tunisian accounting firms. The project provides full payslip calculation, covering all variables such as CNSS contributions, deductions, state taxes, credits employee advances",
-    "skills": ["FastAPI","pytest", "Angular", "Python", "PostgreSQL"]
+    "links": ["https://fitapp-139c4.web.app"]
   }
 ]
