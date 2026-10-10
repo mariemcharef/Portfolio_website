@@ -1,4 +1,4 @@
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { GoMute, GoUnmute } from "react-icons/go";
 
 const rich = (value) => {
@@ -11,17 +11,39 @@ export const T = ({ as: E = "span", v, ph, className }) => (
   <E className={className} data-ph={ph}>{rich(v)}</E>
 );
 
-export function Media({ src, alt = "", ph = "Image or video", className = "", muted: controlledMuted, onToggleMute }) {
+export function Media({ src, alt = "", ph = "Image or video", className = "", muted: controlledMuted, onToggleMute, eager = false, defer = false }) {
   const [localMuted, setLocalMuted] = useState(true);
+  const [visible, setVisible] = useState(!defer);
+  const ref = useRef(null);
   const muted = controlledMuted ?? localMuted;
   const toggleMute = onToggleMute || (() => setLocalMuted((value) => !value));
+  const isVideo = /\.(mp4|webm|ogg)(\?|$)/i.test(src || "");
+
+  useEffect(() => {
+    if (!defer || !isVideo || visible) return undefined;
+    const element = ref.current;
+    if (!element || !("IntersectionObserver" in window)) {
+      setVisible(true);
+      return undefined;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setVisible(true);
+        observer.disconnect();
+      }
+    }, { rootMargin: "300px 0px" });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [defer, isVideo, visible]);
+
   if (!src) return <div className={`media ph ${className}`} data-ph={ph} />;
+  if (isVideo && !visible) return <div ref={ref} className={`media ph ${className}`} data-ph={ph} />;
   let inner;
-  if (/\.(mp4|webm|ogg)(\?|$)/i.test(src)) inner = <>
+  if (isVideo) inner = <>
     <video src={src} autoPlay loop muted={muted} playsInline preload="metadata" aria-label={alt || "Video"} />
     <button type="button" className="mute" aria-label={muted ? "Unmute video" : "Mute video"} onClick={toggleMute}>{!muted ? <GoUnmute /> : <GoMute />}</button></>;
-  else inner = <img src={src} alt={alt} loading="lazy" decoding="async" />;
-  return <div className={`media ${className}`}>{inner}</div>;
+  else inner = <img src={src} alt={alt} loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "high" : "auto"} decoding="async" />;
+  return <div ref={ref} className={`media ${className}`}>{inner}</div>;
 }
 
 export const Logo = ({ src }) => (src ? <img className="logo" src={src} alt="" /> : <span className="logo ph" data-ph="Logo" />);

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { T } from "./ui.jsx";
 import { Waypoint } from "./Timeline.jsx";
 import { Reveal } from "./Reveal.jsx";
+import { subscribeScroll } from "./scrollScheduler.js";
 import "./Contact.css";
 
 export default function Contact({ data }) {
@@ -15,24 +16,15 @@ export default function Contact({ data }) {
     const section = contactRef.current;
     if (!section || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
 
-    let frame = 0;
     const update = () => {
-      frame = 0;
       const bounds = section.getBoundingClientRect();
       const offset = Math.max(-24, Math.min(24, (window.innerHeight * 0.5 - (bounds.top + bounds.height * 0.5)) * 0.03));
       section.style.setProperty("--contact-parallax", `${offset}px`);
     };
-    const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-
     update();
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
+    const unsubscribe = subscribeScroll(update);
     return () => {
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-      if (frame) cancelAnimationFrame(frame);
+      unsubscribe();
     };
   }, []);
 

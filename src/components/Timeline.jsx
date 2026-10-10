@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { subscribeScroll } from "./scrollScheduler.js";
 import "./Timeline.css";
 
 const NODE_GAP = 0;
@@ -49,7 +50,6 @@ export default function Timeline({ children }) {
   const svg = useRef(null);
   const dot = useRef(null);
   const geo = useRef([]);
-  const frame = useRef(0);
   const [shape, setShape] = useState({ key: "", paths: [], start: null, end: null });
 
   const measure = useCallback(() => {
@@ -98,7 +98,6 @@ export default function Timeline({ children }) {
   }, []);
 
   const update = useCallback(() => {
-    frame.current = 0;
     const tl = root.current;
     if (!tl) return;
 
@@ -139,10 +138,6 @@ export default function Timeline({ children }) {
     tl.classList.toggle("is-complete", Boolean(shape.end && last && local >= last.y1));
   }, [shape.end]);
 
-  const schedule = useCallback(() => {
-    if (!frame.current) frame.current = requestAnimationFrame(update);
-  }, [update]);
-
   useLayoutEffect(() => {
     geo.current = [...svg.current.querySelectorAll(".tl__fill")].map((el) => {
       const total = el.getTotalLength();
@@ -153,20 +148,17 @@ export default function Timeline({ children }) {
 
   useEffect(() => {
     measure();
-    const onResize = () => { measure(); schedule(); };
-    const observer = new ResizeObserver(onResize);
+    const onViewportChange = () => { measure(); update(); };
+    const observer = new ResizeObserver(onViewportChange);
     observer.observe(root.current);
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", onResize);
+    const unsubscribe = subscribeScroll(onViewportChange);
     document.fonts?.ready.then(measure);
 
     return () => {
       observer.disconnect();
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", onResize);
-      if (frame.current) cancelAnimationFrame(frame.current);
+      unsubscribe();
     };
-  }, [measure, schedule]);
+  }, [measure, update]);
 
   return (
     <main className="tl" ref={root}>

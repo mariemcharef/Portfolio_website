@@ -91,7 +91,7 @@ export default function Experience({ job, platform }) {
             <T as="span" className="status live" v={platform.status} ph="Status" />
           </p>
         </Reveal>
-        <Reveal delay={100}><Media className="frame" src={platform.video} ph="Product film" /></Reveal>
+        <Reveal delay={100}><Media className="frame" src={platform.video} ph="Product film" defer /></Reveal>
         <T as="p" className="mut small film-cap" v={platform.caption} ph="Caption under the film" />
 
         {platform.demoUrl && (

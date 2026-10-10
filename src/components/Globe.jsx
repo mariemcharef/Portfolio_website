@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { subscribeScroll } from "./scrollScheduler.js";
 
 const D = Math.PI / 180;
 const clamp = (v, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
@@ -61,10 +62,12 @@ export default function Globe({ className = "" }) {
     const ctx = canvas.getContext("2d");
     let size = 0;
     let frame = 0;
+    let active = false;
+    let unsubscribe;
 
     function draw() {
       frame = 0;
-      if (!size) return;
+      if (!active || !size) return;
       const rect = canvas.getBoundingClientRect();
       const vh = window.innerHeight;
       const p = clamp((vh * 0.85 - rect.top) / (vh * 0.85 + rect.height * 0.35));
@@ -152,12 +155,30 @@ export default function Globe({ className = "" }) {
       schedule();
     };
 
-    fit();
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", fit);
+    const start = () => {
+      if (unsubscribe) return;
+      active = true;
+      fit();
+      unsubscribe = subscribeScroll(schedule);
+    };
+    const observer = "IntersectionObserver" in window
+      ? new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) {
+          start();
+          observer.disconnect();
+        }
+      }, { rootMargin: "300px 0px" })
+      : null;
+
+    if (observer) observer.observe(canvas);
+    else start();
+
+    const resizeObserver = new ResizeObserver(fit);
+    resizeObserver.observe(canvas);
     return () => {
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", fit);
+      observer?.disconnect();
+      resizeObserver.disconnect();
+      unsubscribe?.();
       if (frame) cancelAnimationFrame(frame);
     };
   }, []);

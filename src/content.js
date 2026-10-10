@@ -130,7 +130,7 @@ export default {
   platform: {
     kicker: "NeuroMind platform",
     status: "Live in production",
-    video: "/media/NeuroMind_demo.mp4",
+    video: "/media/neuromindDemo.mp4",
     caption: "The platform in under a minute. I made this product film too.",
     title: "How I work:\n*understand, build,\nship, watch.*",
     steps: [

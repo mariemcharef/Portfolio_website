@@ -45,7 +45,7 @@ function Stat({ value, of, text }) {
 
 export default function Education({ intro, bac, prepa, school, club }) {
   return (
-    <>
+    <section className="education_section">
       <section className="band">
         <Waypoint start>
           <Reveal>
@@ -135,6 +135,6 @@ export default function Education({ intro, bac, prepa, school, club }) {
           </Reveal>
         </Waypoint>
       </section>
-    </>
+    </section>
   );
 }

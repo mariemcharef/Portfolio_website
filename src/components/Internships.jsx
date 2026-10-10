@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { Bullets, Logo, Media, T } from "./ui.jsx";
 import { Waypoint } from "./Timeline.jsx";
 import { Reveal } from "./Reveal.jsx";
+import { subscribeScroll } from "./scrollScheduler.js";
 import "./Internships.css";
 
 const chipStyle = (h) => (h ? { "--logo-h": `${h}px` } : undefined);
@@ -80,9 +81,7 @@ export default function Internships({ data }) {
 
   useEffect(() => {
     const els = [...cards.current.querySelectorAll(".card")];
-    let frame = 0;
     const run = () => {
-      frame = 0;
       els.forEach((el, i) => {
         const next = els[i + 1];
         if (!next) { el.style.setProperty("--cover", "0"); return; }
@@ -92,14 +91,10 @@ export default function Internships({ data }) {
         el.style.setProperty("--cover", cover.toFixed(3));
       });
     };
-    const schedule = () => { if (!frame) frame = requestAnimationFrame(run); };
     run();
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
+    const unsubscribe = subscribeScroll(run);
     return () => {
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-      if (frame) cancelAnimationFrame(frame);
+      unsubscribe();
     };
   }, []);
 

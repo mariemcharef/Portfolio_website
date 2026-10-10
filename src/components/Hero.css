@@ -1,4 +1,6 @@
 .hero {
+  position: relative;
+  isolation: isolate;
   min-height: 100vh;
   display: flex;
   align-items: center;
@@ -216,4 +218,22 @@
   .hero__photo .media,
   .hero__photo .media img,
   .hero__photo .media video { transition: none; }
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+
+  top: -7rem;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  margin-left: -50vw;
+
+  background: linear-gradient(180deg, #eef4ff, #fff 85%);
+
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 9rem);
+  mask-image: linear-gradient(to bottom, transparent, #000 9rem);
 }

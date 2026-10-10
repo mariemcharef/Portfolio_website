@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Media, T } from "./ui.jsx";
+import { subscribeScroll } from "./scrollScheduler.js";
 import "./Hero.css";
 
 const MAX_POINTER_SHIFT = 10;
@@ -49,15 +50,15 @@ function usePhotoParallax(ref) {
     };
 
     window.addEventListener("pointermove", onPointerMove, { passive: true });
-    window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
+    const unsubscribe = subscribeScroll(schedule);
     reduceMotion.addEventListener("change", schedule);
     schedule();
 
     return () => {
       window.removeEventListener("pointermove", onPointerMove);
-      window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
+      unsubscribe();
       reduceMotion.removeEventListener("change", schedule);
       if (frame) cancelAnimationFrame(frame);
     };
@@ -105,6 +106,7 @@ export default function Hero({ data }) {
             src={data.photo}
             ph="Photo"
             alt={`${data.first} ${data.last}`}
+            eager
             muted={muted}
             onToggleMute={() => setMuted((m) => !m)}
           />
