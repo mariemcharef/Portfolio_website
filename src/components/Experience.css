@@ -1,0 +1,200 @@
+.statement {
+    font-family: var(--serif);
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    line-height: 1.15;
+    max-width: 18ch;
+    margin: 0 auto;
+    text-align: center;
+    color: #fff
+}
+
+.globe {
+    width: min(100%, 620px);
+    margin: 1rem auto;
+    aspect-ratio: 1
+}
+
+.over {
+    margin-top: -9rem;
+    position: relative
+}
+
+.status {
+    display: inline-block;
+    margin-left: .6rem;
+    padding: .2rem .7rem;
+    border-radius: 99px;
+    background: rgba(127, 166, 255, .18);
+    color: #9fc0ff;
+    font-size: .78rem
+}
+
+.status.ghost {
+    margin: 0 0 .6rem
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 2rem;
+    align-items: start;
+    margin: 2rem 0
+}
+
+.dial {
+    position: relative;
+    width: 300px;
+    height: 300px
+}
+
+.dial svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%
+}
+
+.dial .track {
+    fill: none;
+    stroke: #26335f;
+    stroke-width: 2
+}
+
+.dial .arc {
+    fill: none;
+    stroke: #7fa6ff;
+    stroke-width: 6;
+    stroke-linecap: round;
+    transition: transform .6s
+}
+
+.dial>button {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid #3a4a7d;
+    background: var(--dark);
+    color: #fff;
+    cursor: pointer;
+    font: inherit
+}
+
+.dial>button[aria-current] {
+    background: #7fa6ff;
+    color: var(--dark)
+}
+
+.dial>button:nth-of-type(1) {
+    left: 50%;
+    top: -20px;
+    margin-left: -20px
+}
+
+.dial>button:nth-of-type(2) {
+    right: -20px;
+    top: 50%;
+    margin-top: -20px
+}
+
+.dial>button:nth-of-type(3) {
+    left: 50%;
+    bottom: -20px;
+    margin-left: -20px
+}
+
+.dial>button:nth-of-type(4) {
+    left: -20px;
+    top: 50%;
+    margin-top: -20px
+}
+
+.mid {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    font-family: var(--serif);
+    font-size: 1.8rem
+}
+
+.mid span {
+    font: .8rem var(--sans);
+    color: #9fb0d8
+}
+
+.sl {
+    display: grid;
+    gap: .7rem
+}
+
+.sc {
+    text-align: left;
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    border: 1px solid #26335f;
+    border-radius: 16px;
+    padding: 1rem 1.2rem;
+    cursor: pointer;
+    opacity: .6;
+    transition: .3s
+}
+
+.sc[aria-current] {
+    opacity: 1;
+    border-color: #7fa6ff;
+    background: rgba(127, 166, 255, .08)
+}
+
+.sh {
+    display: flex;
+    gap: .8rem;
+    align-items: baseline
+}
+
+.sh small {
+    color: #7fa6ff
+}
+
+.sub {
+    list-style: disc;
+    margin: .6rem 0 0 1.2rem;
+    color: #c3d1f5
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+    margin: 1.5rem 0 .8rem
+}
+
+.chips>* {
+    padding: .5rem 1rem;
+    border-radius: 99px;
+    background: rgba(127, 166, 255, .12);
+    font-size: .9rem
+}
+
+.dev {
+    margin-top: 3rem;
+    padding: 1.5rem;
+    border: 1px dashed #3a4a7d;
+    border-radius: 20px
+}
+
+@media (max-width:860px) {
+    .steps {
+        grid-template-columns: 1fr
+    }
+
+    .dial {
+        margin: 0 auto
+    }
+
+    .over {
+        margin-top: -4rem
+    }
+}

@@ -1,0 +1,39 @@
+.cards.certifications__cards {
+  display: block;
+  max-width: 900px;
+  margin: 2rem auto 0;
+  padding-bottom: 6rem;
+}
+
+.card.certification-card {
+  display: block;
+  min-height: 0;
+  padding: 0;
+  margin-bottom: 2.5rem;
+  background: transparent;
+  border: 0;
+  border-radius: 28px;
+  overflow: hidden;          
+  box-shadow: 0 30px 60px -30px rgba(11, 22, 54, .45);
+}
+
+.card.certification-card .card__side {
+  display: block;
+  width: 100%;
+}
+
+.card.certification-card .media {
+  border-radius: 0;
+  box-shadow: none;
+  background: none;
+}
+
+.card.certification-card .media img,
+.card.certification-card .media video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  max-height: none;
+  object-fit: cover;
+}

@@ -1,0 +1,5 @@
+.contact::before {
+  inset: -7rem auto 0 50%; 
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 9rem);
+  mask-image: linear-gradient(to bottom, transparent, #000 9rem);
+}

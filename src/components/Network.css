@@ -1,0 +1,51 @@
+.net-scroll {
+    height: 40vh;
+    margin: 2rem 0 .5rem;
+}
+
+.net-sticky {
+    position: sticky;
+    top: 12vh;
+}
+
+.net {
+    display: block;
+    width: 100%;
+    max-width: 560px;
+    margin: 0;
+    overflow: visible;
+}
+
+.net line {
+    stroke: #a9c2f5;
+    stroke-width: 1.3;
+    stroke-linecap: round;
+    transition: none;
+}
+
+.net circle {
+    fill: #7fa9fb;
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: none;
+}
+
+.net .lab circle {
+    fill: var(--blue);
+}
+
+.net .hub circle {
+    fill: var(--blue);
+}
+
+.net .halo {
+    fill: rgba(37, 99, 235, .12);
+    transition: none;
+}
+
+.net text {
+    font-size: 13px;
+    font-weight: 600;
+    fill: var(--navy);
+    transition: none;
+}
