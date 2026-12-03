@@ -29,3 +29,14 @@ This repository contains the codebase for my personal portfolio website. The web
    ```bash
    git clone https://github.com/mariemcharef/portfolio_website.git
    ```
+
+## Updating project cards
+
+Edit the `extra.items` array in `src/content.js`. Each entry supports:
+
+- `media`: image path for the project card.
+- `title`: project name.
+- `text`: short description.
+- `href` (optional): destination for a linked card, which opens in a new tab. Entries without an `href` are non-interactive.
+
+The Projects section is omitted when `extra.items` is empty.
