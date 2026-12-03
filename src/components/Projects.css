@@ -14,7 +14,7 @@
     margin-bottom: .3rem
 }
 
-.proj:hover h3 {
+.proj--link:hover h3 {
     color: var(--blue)
 }
 

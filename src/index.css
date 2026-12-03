@@ -154,7 +154,7 @@ h3{font-family:var(--serif);font-weight:500;font-size:1.8rem;line-height:1.15;le
 
 /* extra + contact */
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2rem}
-.proj{text-decoration:none;display:block} .proj h3{margin-bottom:.3rem} .proj:hover h3{color:var(--blue)}
+.proj{text-decoration:none;display:block} .proj h3{margin-bottom:.3rem} .proj--link:hover h3{color:var(--blue)}
 .contact{padding:7rem 1.5rem;text-align:center;background:var(--dark);color:#fff}
 .contact h2{max-width:16ch;margin:0 auto 1rem}
 .contact .mut{margin-bottom:2rem;color:#9fb0d8}
