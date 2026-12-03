@@ -14,7 +14,10 @@ export default function Projects({ data }) {
                 </>;
 
                 return project.href
-                    ? <a key={i} className="proj proj--link" href={project.href} target="_blank" rel="noreferrer">{content}</a>
+                    ? <a key={i} className="proj proj--link" href={project.href} target="_blank" rel="noreferrer">
+                        {content}
+                        <span className="proj__action">View project <span aria-hidden="true">↗</span></span>
+                    </a>
                     : <article key={i} className="proj">{content}</article>;
             })}
             </div>
